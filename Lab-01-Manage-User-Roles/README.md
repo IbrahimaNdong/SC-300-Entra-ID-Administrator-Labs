@@ -28,14 +28,13 @@ Admins should give people only the access their job needs, and take it back when
 | # | Action | Screenshot |
 |---|--------|------------|
 | 1 | User created | <img src="./Screenshots/user_creation.png" alt="New user created in Entra ID" width="300"/> |
-
-| 2 | Before role: app creation unavailable | <img src="./Screenshots/02-app-creation-blocked.png" width="300"/> |
-| 3 | Application Administrator assigned | <img src="./Screenshots/03-role-assigned.png" width="300"/> |
-| 4 | After role: app creation available | <img src="./Screenshots/04-app-creation-allowed.png" width="300"/> |
-| 5 | Role removed | <img src="./Screenshots/05-role-removed.png" width="300"/> |
-| 6 | Bulk create with CSV | <img src="./Screenshots/06-bulk-create-csv.png" width="300"/> |
-| 7 | Bulk create with PowerShell | <img src="./Screenshots/07-powershell-new-user.png" width="300"/> |
-| 8 | User deleted, then restored | <img src="./Screenshots/08-user-restored.png" width="300"/> |
+| 2 | Before role: app creation unavailable | <img src="./Screenshots/02-AppCreation-Unavailable.png" width="300"/> |
+| 3 | Application Administrator assigned | <img src="./Screenshots/03-Admin-Role-Assigned.png" width="300"/> |
+| 4 | After role: app creation available | <img src="./Screenshots/04-application-role-available.png" width="300"/> |
+| 5 | Role removed | <img src="./Screenshots/05-App-Role-Removed.png" width="300"/> |
+| 6 | Bulk create with CSV | <img src="./Screenshots/06-Bulk-Create-with-csv.png" width="300"/> <img src="./Screenshots/06-users-bulk-created.png" alt="Users were created" width="250"/> |
+| 7 | Bulk create with PowerShell | <img src="./Screenshots/07-Bulk-create-with-powershell.png" width="300"/> |
+| 8 | User deleted, then restored | <img src="./Screenshots/08-user-deleted-then-restored.png" width="300"/> |
 | 9 | License assigned | <img src="./Screenshots/09-license-assigned.png" width="300"/> |
 
 ---
