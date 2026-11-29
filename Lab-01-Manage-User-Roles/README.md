@@ -27,7 +27,7 @@ Admins should give people only the access their job needs, and take it back when
 
 | # | Action | Screenshot |
 |---|--------|------------|
-| 1 | User created | <img src="./Screenshots/user_creation.png" alt="New user created in Entra ID" width="300"/> |
+| 1 | User created | <img src="./Screenshots/01-user-creation.png" alt="New user created in Entra ID" width="300"/> |
 | 2 | Before role: app creation unavailable | <img src="./Screenshots/02-AppCreation-Unavailable.png" width="300"/> |
 | 3 | Application Administrator assigned | <img src="./Screenshots/03-Admin-Role-Assigned.png" width="300"/> |
 | 4 | After role: app creation available | <img src="./Screenshots/04-application-role-available.png" width="300"/> |
