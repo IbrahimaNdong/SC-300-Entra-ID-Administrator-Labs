@@ -27,7 +27,7 @@ Admins should give people only the access their job needs, and take it back when
 
 | # | Action | Screenshot |
 |---|--------|------------|
-| 1 | User created || <img width="1380" height="540" alt="image" src="https://github.com/user-attachments/assets/28251c7b-ada9-4de1-b06d-e34dc6ebc1ea" />
+| 1 | User created || <img width="300" height="540" alt="image" src="https://github.com/user-attachments/assets/28251c7b-ada9-4de1-b06d-e34dc6ebc1ea" />
 
 | 2 | Before role: app creation unavailable | <img src="./Screenshots/02-app-creation-blocked.png" width="300"/> |
 | 3 | Application Administrator assigned | <img src="./Screenshots/03-role-assigned.png" width="300"/> |
