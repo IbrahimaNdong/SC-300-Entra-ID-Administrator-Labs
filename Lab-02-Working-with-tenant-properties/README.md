@@ -4,7 +4,7 @@
 **Tools:** Microsoft Entra admin center · Microsoft 365 admin center  
 **Based on:** [Microsoft SC-300 Lab 02](https://microsoftlearning.github.io/SC-300-Identity-and-Access-Administrator/Instructions/Labs/Lab_02_WorkingWithTenantProperties.html) (write-up, screenshots, and notes are my own)
 
-> **Result:** I added a subdomain to the tenant, renamed the tenant and set its technical contact, and published a privacy contact and privacy statement that users can open from their My Account page.
+> **Result:** I added a subdomain to the tenant, renamed the tenant and set its technical contact, and published a privacy contact and privacy statement that users can open from their "My Account page".
 
 ---
 
@@ -62,7 +62,7 @@ From the profile menu, chose **View account**, then **Settings & Privacy → Pri
 - Subdomains of the `onmicrosoft.com` domain are added in the Microsoft 365 admin center, not in Entra.
 - Country or region is set when the tenant is created and can't be changed afterward.
 - Without a privacy contact and statement, external guests see a message that the organization hasn't provided terms to review.
-- The tenant ID uniquely identifies the tenant and is needed in later labs.
+- The tenant ID uniquely identifies the tenant.
 
 ## Cleanup
 Left the tenant name and privacy settings in place for the remaining labs.
