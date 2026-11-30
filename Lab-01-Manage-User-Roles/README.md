@@ -4,7 +4,7 @@
 **Tools:** Microsoft Entra admin center · Microsoft 365 admin center · Microsoft Graph PowerShell  
 **Based on:** [Microsoft SC-300 Lab 01](https://microsoftlearning.github.io/SC-300-Identity-and-Access-Administrator/Instructions/Labs/Lab_01_ManageUserRoles.html) (write-up, screenshots, and notes are my own)
 
-> **Result:** A new user had no admin rights. After I assigned the Application Administrator role, they could create enterprise applications. After I removed it, they could not.
+> **Result:** Access followed the role. A new user couldn't create enterprise applications until I assigned the Application Administrator role, and lost that ability when I removed it. This is least privilege in practice.
 
 ---
 
@@ -12,7 +12,7 @@
 Create and manage users in Microsoft Entra ID, control what they can do through admin roles, and handle the user lifecycle: bulk creation, deletion and recovery, and licensing.
 
 ## Why it matters
-Admins should give people only the access their job needs, and take it back when they don't need it. This lab practices that on a small scale.
+This lab practices **least privilege**: users should only be able to do what their job requires, and no more. Admins give people the access they need, and take it back when it's no longer needed.
 
 ## What I built
 - A cloud-only test user (Chris Green) with no admin rights
@@ -64,13 +64,10 @@ Set a usage location, then assigned a license from the Microsoft 365 admin cente
 
 ## Troubleshooting
 - **PowerShell error on `New-MgUser`:** a stray character in the user principal name caused the failure. Removing it fixed the command.
-- **CSV loop created empty values:** I wrote `$_DisplayName` instead of `$_.DisplayName`. Adding the dot fixed it.
 - **License assignment:** requires a usage location on the user first.
 
-*(Edit this list so it matches what actually happened to you.)*
-
 ## What I learned
-- New users have no admin rights until a role is assigned.
+- New users have no admin roles by default. They only get admin permissions when one is assigned.
 - Roles can be added and removed without deleting the account.
 - Graph PowerShell is the current method. The older AzureAD and MSOnline modules are deprecated.
 
