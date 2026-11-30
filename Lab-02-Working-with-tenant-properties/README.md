@@ -28,9 +28,9 @@ These settings are the first thing users and guests see about an organization. A
 | # | Action | Screenshots |
 |---|--------|------------|
 | 1 | Subdomain added in the Microsoft 365 admin center | <img src="./Screenshots/01-subdomain-added.png" alt="Sales subdomain added to the tenant" width="300"/> |
-| 2 | Tenant name and technical contact updated | <img src="./Screenshots/02-tenant-name-contact.png" alt="Tenant properties with new name and technical contact" width="300"/> |
-| 3 | Country or region and location reviewed | <img src="./Screenshots/03-country-location.png" alt="Country or region and location in tenant properties" width="300"/> |
-| 4 | Tenant ID located | <img src="./Screenshots/04-tenant-id.png" alt="Tenant ID in tenant properties, partly hidden" width="300"/> |
+| 2 | Tenant name and technical contact updated | <img src="./Screenshots/02-Tenant-name-contact.png" alt="Tenant properties with new name and technical contact" width="300"/> |
+| 3 | Country or region and location reviewed | <img src="./Screenshots/03-country--location.png" alt="Country or region and location in tenant properties" width="300"/> |
+| 4 | Tenant ID located | <img src="./Screenshots/04-Tenant-id.png" alt="Tenant ID in tenant properties, partly hidden" width="300"/> |
 | 5 | Privacy contact and statement URL saved | <img src="./Screenshots/05-privacy-info-saved.png" alt="Privacy contact and privacy statement URL saved" width="300"/> |
 | 6 | Privacy statement viewed from My Account | <img src="./Screenshots/06-privacy-statement-viewed.png" alt="Organization privacy statement opened from My Account" width="300"/> |
 
