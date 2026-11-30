@@ -25,7 +25,7 @@ This lab practices **least privilege**: users should only be able to do what the
 
 ## Evidence
 
-| # | Action | Screenshot |
+| # | Action | Screenshots |
 |---|--------|------------|
 | 1 | User created | <img src="./Screenshots/01-user-creation.png" alt="New user created in Entra ID" width="300"/> |
 | 2 | Before role: app creation unavailable | <img src="./Screenshots/02-AppCreation-Unavailable.png" width="300"/> |
