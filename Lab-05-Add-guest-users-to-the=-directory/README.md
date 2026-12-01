@@ -1,25 +1,24 @@
-# Lab 04 – Configure External Collaboration Settings
+# Lab 05 – Add Guest Users to the Directory
 
-**Skills:** External identities · Guest access control · B2B collaboration · Least privilege  
-**Tools:** Microsoft Entra admin center  
-**Based on:** [Microsoft SC-300 Lab 04](https://microsoftlearning.github.io/SC-300-Identity-and-Access-Administrator/Instructions/Labs/Lab_04_ConfigureExternalCollaborationSettings.html) (write-up, screenshots, and notes are my own)
+**Skills:** External identities · B2B collaboration · Guest invitations · Bulk operations · Microsoft Graph PowerShell  
+**Tools:** Microsoft Entra admin center · Microsoft Graph PowerShell  
+**Based on:** [Microsoft SC-300 Lab 05](https://microsoftlearning.github.io/SC-300-Identity-and-Access-Administrator/Instructions/Labs/Lab_05_AddGuestUsersToTheDirectory.html) (write-up, screenshots, and notes are my own)
 
-> **Result:** I set the tenant up for approved guest access. Guests can sign up through user flows and sign in with a one-time passcode, they can see only their own profile, and only members and users in admin roles can invite them.
+> **Result:** I invited external users to the tenant three ways: one at a time in the portal, in bulk from a CSV file, and with Microsoft Graph PowerShell. Each one appeared in the directory with the user type Guest.
 
 ---
 
 ## Objective
-Configure the tenant-wide settings that control how external guests are invited, how they sign in, and what they can see in the directory.
+Invite people from outside the organization as guest users, and learn how to do it individually and at scale.
 
 ## Why it matters
-Guests are people outside the organization, so they should get the least access that lets them do their work. These settings decide who can bring guests in and how much of the directory a guest can see, which limits exposure if a guest account is compromised.
+Companies work with vendors and partners who need access to some resources. Guest accounts let those people sign in with their own credentials instead of getting full internal accounts. Bulk and scripted invitations make it practical to onboard a whole partner team at once.
 
 ## What I built
-- Guest self-service sign-up through user flows turned on
-- Email one-time passcode enabled as a sign-in method for guests
-- Guest user access set to the most restrictive level
-- Guest invitations limited to members and users in admin roles
-- Collaboration restrictions reviewed and left at the defaults
+- A guest user invited through the Entra admin center
+- Multiple guests invited from a CSV file with the bulk invite tool
+- A guest invited with the `New-MgInvitation` command in Microsoft Graph PowerShell
+- A check in All users that each invited account has the user type Guest
 
 ---
 
@@ -27,41 +26,37 @@ Guests are people outside the organization, so they should get the least access 
 
 | # | Action | Screenshots |
 |---|--------|------------|
-| 1 | Guest self-service sign-up set to Yes | <img src="./Screenshots/01-self-service-signup-yes.png" alt="Enable guest self-service sign up via user flows set to Yes" width="300"/> |
-| 2 | Email one-time passcode enabled | <img src="./Screenshots/02-email-otp-enabled.png" alt="Email one-time passcode identity provider set to enabled" width="300"/> |
-| 3 | Guest user access set to most restrictive | <img src="./Screenshots/03-guest-access-restricted.png" alt="Guest user access restricted to their own directory objects" width="300"/> |
-| 4 | Guest invite settings | <img src="./Screenshots/04-guest-invite-settings.png" alt="Guest invite settings limited to members and admin roles" width="300"/> |
-| 5 | Collaboration restrictions reviewed | <img src="./Screenshots/05-collaboration-restrictions.png" alt="Collaboration restrictions left at the default settings" width="300"/> |
+| 1 | Guest listed with user type Guest | <img src="./Screenshots/01-guest-user-type.png" alt="Guest user shown in All users with user type Guest" width="300"/> |
+| 2 | Bulk invite CSV template filled in | <img src="./Screenshots/02-bulk-invite-csv.png" alt="Bulk invite CSV template with guest email addresses and redirect URL" width="300"/> |
+| 3 | CSV uploaded and validated | <img src="./Screenshots/03-csv-uploaded.png" alt="File uploaded successfully message in Bulk invite users" width="300"/> |
+| 4 | Guest invited with PowerShell | <img src="./Screenshots/04-powershell-invitation.png" alt="New-MgInvitation output in PowerShell" width="300"/> |
 
 ---
 
 ## Step-by-step
 
-### 1. Enable guest self-service sign-up
-In the Entra admin center, went to **Entra ID → Users → All users → User settings → Manage external user collaboration settings**, set **Enable guest self-service sign up via user flows** to **Yes**, and saved.
+### 1. Invite a guest in the portal
+In the Entra admin center, went to **Entra ID → Users → All users → New user → Invite external user**, entered an external email address, selected **Review + Invite**, and then **Invite**. In **All users**, the new account showed **Guest** in the **User type** column.
 
-### 2. Enable email one-time passcode
-Opened **Entra ID → External Identities → All identity providers**, selected **Email one-time passcode**, chose **Configured**, made sure **Yes** was selected, and saved.
+### 2. Invite guests in bulk with a CSV file
+In **Users → All users → Bulk operations → Bulk invite**, downloaded the CSV template, added a row for each guest with their email address and a redirection URL, and saved the file. Uploaded it, waited for the **File uploaded successfully** validation message, and selected **Submit**. Checked the outcome under **Bulk operation results**.
 
-### 3. Restrict guest user access
-In **External Identities → External collaboration settings**, under **Guest user access**, selected the most restrictive option: guests can see only the properties and memberships of their own directory objects.
-
-### 4. Limit who can invite guests
-Under **Guest invite settings**, selected the option that lets member users and users in specific admin roles invite guests, and kept guests from inviting other guests.
-
-### 5. Review collaboration restrictions
-Looked at the allow and deny list options under **Collaboration restrictions** and kept the default settings. Then saved.
+### 3. Invite a guest with PowerShell
+Opened PowerShell 7, installed the module with `Install-Module Microsoft.Graph -Scope CurrentUser`, and connected with `Connect-MgGraph -Scopes "User.ReadWrite.All"`. Set the invited email address and redirect URL in a parameter block, then ran `New-MgInvitation -BodyParameter $params`. Refreshed **All users** to confirm the new guest.
 
 ---
 
 ## Troubleshooting
-- **Self-service sign-up setting hard to find:** it isn't on the External Identities page I opened first. The route that worked was **Users → All users → User settings → Manage external user collaboration settings**.
+- **Plus signs in email addresses:** Entra ID doesn't support a plus symbol and extra text in an invited address, so I left them out to avoid delivery problems.
+- **PowerShell version:** the PowerShell exercise needs version 7.2 or later.
+- **Template examples:** the users in the CSV template are examples and don't exist, so I replaced them with addresses I could use.
+- **Group addresses:** invitations need an individual's email address, not a group mailbox.
 
 ## What I learned
-- Guest access has three levels, from the same access as members to access limited to their own profile. The most restrictive is the best fit for least privilege.
-- Guest invitations can be limited to members, to users in specific admin roles, or turned off for everyone.
-- A tenant can have an allow list or a deny list of domains, but not both.
-- Domain lists don't affect guests who have already redeemed an invitation.
+- An invited user is added to the directory right away with the user type Guest, even before they accept the invitation.
+- The Bulk invite tool validates the CSV before it will run the job, so errors have to be fixed first.
+- Graph PowerShell uses `New-MgInvitation` to invite guests, which makes scripting invitations straightforward.
+- Guests can be invited by anyone allowed under the guest invite settings from Lab 04, so the two labs work together.
 
 ## Cleanup
-Left the settings in place for the remaining labs, including adding guest users in Lab 05.
+Left the guest accounts in place for the remaining labs.
